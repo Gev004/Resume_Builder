@@ -1,0 +1,67 @@
+{% extends "resume/index.html" %}
+{% load static %}
+{% block title %}Resume Preview{% endblock %}
+
+{%block extra_head %}
+  <link rel="stylesheet" href="{% static 'resume/css/preview_resume.css' %}">
+{% endblock %}
+
+{% block body %}
+
+<div class="preview-bg">
+  <div class="container">
+
+    <div class="preview-toolbar d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+      <div class="preview-title">
+        <i class="bi bi-file-earmark-text me-2 text-info"></i>
+        Resume Preview
+      </div>
+
+      <div class="preview-actions">
+        <a href="{% url 'resume:download' resume.id %}" class="btn btn-glow">
+          <i class="bi bi-printer me-1"></i> Save as PDF
+        </a>
+
+        <a href="{% url 'job_matcher:find_jobs' resume.id %}" class="btn btn-glow">
+           <i class="bi bi-search me-1"></i> Job Match
+        </a>
+
+        <a href="{% url 'resume:dashboard' %}" class="btn btn-soft">
+          <i class="bi bi-arrow-left me-1"></i> Dashboard
+        </a>
+      </div>
+
+    </div>
+
+    <div class="resume-paper">
+
+      <div class="paper-header">
+        Preview mode • Layout may adjust slightly when exported to PDF
+      </div>
+
+      <div class="paper-body">
+
+        {% if resume.template == "classic" %}
+          {% include "resume/templates/classic.html" %}
+
+        {% elif resume.template == "modern" %}
+          {% include "resume/templates/modern.html" %}
+
+        {% elif resume.template == "minimal" %}
+          {% include "resume/templates/minimal.html" %}
+
+        {% else %}
+          <div class="alert alert-warning m-4">
+            Unknown template selected.
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

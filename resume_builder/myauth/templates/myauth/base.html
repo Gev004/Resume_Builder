@@ -1,0 +1,65 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>
+        {% block title %}
+            My App
+        {% endblock %}
+    </title>
+
+    <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    {% block extra_head %}
+    {% endblock %}
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        /* Fallback if Tailwind fails to load */
+        input, textarea, select {
+            background-color: rgba(31, 41, 55, 0.7);
+            border: 1px solid rgba(75, 85, 99, 0.6);
+            color: white;
+        }
+        input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-950 via-indigo-950 to-purple-950 text-gray-100 min-h-screen antialiased">
+
+    <div id="tsparticles" class="absolute inset-0 z-0 pointer-events-none"></div>
+
+    <div class="relative z-10 flex min-h-screen flex-col">
+        {% block content %}
+            <main class="flex-grow flex items-center justify-center p-6">
+                <div class="text-center">
+                    <h1 class="text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                        Welcome
+                    </h1>
+                </div>
+            </main>
+        {% endblock %}
+    </div>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% extends "resume/index.html" %}
+{% load static %}
+{% block title %}{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'resume/css/print.css' %}">
+{% endblock %}
+{% block body %}
+
+{% block brand %}
+{% endblock brand %}
+<div class="container my-4">
+  <div class="d-flex justify-content-end mb-3 no-print">
+  </div>
+
+  <div class="resume-page" id="resumePage">
+    <div id="fitRoot">
+      {% if resume.template == "classic" %}
+        {% include "resume/templates/classic.html" %}
+      {% elif resume.template == "modern" %}
+        {% include "resume/templates/modern.html" %}
+      {% else %}
+        {% include "resume/templates/minimal.html" %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const MIN_FONT = 10;     
+  const STEP = 0.5;        
+  const MAX_LOOPS = 60;
+
+  function fitOnePage() {
+    const page = document.getElementById("resumePage");
+    const root = document.getElementById("fitRoot");
+    if (!page || !root) return;
+
+    root.style.fontSize = "";
+    root.style.transform = "";
+    root.style.transformOrigin = "";
+    root.style.lineHeight = "1.25";
+
+    const innerPage = root.querySelector(".page");
+    if (innerPage) {
+      innerPage.style.margin = "0";
+      innerPage.style.boxShadow = "none";
+      innerPage.style.width = "100%";
+      innerPage.style.minHeight = "auto";
+    }
+
+    const available = page.clientHeight;
+
+    let fontSize = parseFloat(getComputedStyle(root).fontSize) || 12;
+
+    const overflowing = () => root.scrollHeight > available;
+
+    let loops = 0;
+    while (overflowing() && fontSize > MIN_FONT && loops < MAX_LOOPS) {
+      fontSize -= STEP;
+      root.style.fontSize = fontSize + "px";
+      loops++;
+    }
+
+    if (overflowing()) {
+  const scaleX = page.clientWidth / root.scrollWidth;
+  const scaleY = page.clientHeight / root.scrollHeight;
+  const scale = Math.min(scaleX, scaleY, 0.95);
+
+  root.style.transformOrigin = "top left";
+  root.style.transform = `scale(${scale})`;
+  root.style.width = `${100 / scale}%`;
+}
+  }
+
+  window.addEventListener("load", fitOnePage);
+  window.addEventListener("beforeprint", fitOnePage);
+})();
+</script>
+
+{% endblock %}

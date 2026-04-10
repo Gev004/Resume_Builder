@@ -1,0 +1,241 @@
+{% extends "resume/index.html" %}
+{% load static %}
+
+{% block title %}Choose Template{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'resume/css/choose_template.css' %}">
+{% endblock %}
+{% block body %}
+
+
+<div class="tpl-page-bg">
+  <div class="container">
+
+    <div class="tpl-hero mb-5">
+
+
+      <h1 class="tpl-title">Choose your <span>perfect template</span></h1>
+      <p class="tpl-subtitle">
+        Pick the style that fits your personal brand. Preview each design, then continue to build your resume with the layout you like most.
+      </p>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="row justify-content-center g-4">
+
+        <!-- CLASSIC -->
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="tpl-card position-relative">
+            <div class="tpl-img-wrap">
+              <div class="tpl-badge">
+                <i class="bi bi-stars text-success"></i> Recommended
+              </div>
+
+              <img
+                src="{% static 'resume/templates/classic.png' %}"
+                class="tpl-img"
+                alt="Classic Template"
+                data-bs-toggle="modal"
+                data-bs-target="#previewModalClassic"
+              >
+            </div>
+
+            <div class="tpl-card-body">
+              <div class="tpl-name">Classic Template</div>
+              <div class="tpl-desc">
+                Elegant two-column layout with a professional structure and balanced spacing.
+              </div>
+
+              <div class="tpl-meta">
+                <span class="tpl-chip">Professional</span>
+                <span class="tpl-chip">Two-column</span>
+                <span class="tpl-chip">Best for formal roles</span>
+              </div>
+
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-preview"
+                        data-bs-toggle="modal" data-bs-target="#previewModalClassic">
+                  <i class="bi bi-eye me-1"></i> Preview
+                </button>
+
+                <button type="button" class="btn btn-select"
+                        onclick="selectTemplate('classic')">
+                  <i class="bi bi-check2-circle me-1"></i> Select
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MINIMAL -->
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="tpl-card position-relative">
+            <div class="tpl-img-wrap">
+              <div class="tpl-badge">
+                <i class="bi bi-grid text-info"></i> Clean
+              </div>
+
+              <img
+                src="{% static 'resume/templates/minimal.png' %}"
+                class="tpl-img"
+                alt="Minimal Template"
+                data-bs-toggle="modal"
+                data-bs-target="#previewModalMinimal"
+              >
+            </div>
+
+            <div class="tpl-card-body">
+              <div class="tpl-name">Minimal Template</div>
+              <div class="tpl-desc">
+                Simple, modern single-column layout focused on readability and clean presentation.
+              </div>
+
+              <div class="tpl-meta">
+                <span class="tpl-chip">Minimal</span>
+                <span class="tpl-chip">Single-column</span>
+                <span class="tpl-chip">Easy to read</span>
+              </div>
+
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-preview"
+                        data-bs-toggle="modal" data-bs-target="#previewModalMinimal">
+                  <i class="bi bi-eye me-1"></i> Preview
+                </button>
+
+                <button type="button" class="btn btn-select"
+                        onclick="selectTemplate('minimal')">
+                  <i class="bi bi-check2-circle me-1"></i> Select
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODERN -->
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="tpl-card position-relative">
+            <div class="tpl-img-wrap">
+              <div class="tpl-badge">
+                <i class="bi bi-rocket-takeoff text-primary"></i> Popular
+              </div>
+
+              <img
+                src="{% static 'resume/templates/modern.png' %}"
+                class="tpl-img"
+                alt="Modern Template"
+                data-bs-toggle="modal"
+                data-bs-target="#previewModalModern"
+              >
+            </div>
+
+            <div class="tpl-card-body">
+              <div class="tpl-name">Modern Template</div>
+              <div class="tpl-desc">
+                Bold dark-style layout with standout accents for a more tech-forward personal brand.
+              </div>
+
+              <div class="tpl-meta">
+                <span class="tpl-chip">Modern</span>
+                <span class="tpl-chip">Dark mode</span>
+                <span class="tpl-chip">Tech style</span>
+              </div>
+
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-preview"
+                        data-bs-toggle="modal" data-bs-target="#previewModalModern">
+                  <i class="bi bi-eye me-1"></i> Preview
+                </button>
+
+                <button type="button" class="btn btn-select"
+                        onclick="selectTemplate('modern')">
+                  <i class="bi bi-check2-circle me-1"></i> Select
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <input type="hidden" name="template" id="templateInput">
+      </div>
+    </form>
+
+    <div class="tpl-footer-note">
+      Click any preview image to open it in a larger view before selecting.
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL: CLASSIC -->
+<div class="modal fade" id="previewModalClassic" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Classic Template Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="{% static 'resume/templates/classic.png' %}" class="img-fluid w-100" alt="Classic Template Preview">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-preview" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-select" onclick="selectTemplate('classic')">
+          Select this template
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MINIMAL -->
+<div class="modal fade" id="previewModalMinimal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Minimal Template Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="{% static 'resume/templates/minimal.png' %}" class="img-fluid w-100" alt="Minimal Template Preview">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-preview" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-select" onclick="selectTemplate('minimal')">
+          Select this template
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: MODERN -->
+<div class="modal fade" id="previewModalModern" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modern Template Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="{% static 'resume/templates/modern.png' %}" class="img-fluid w-100" alt="Modern Template Preview">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-preview" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-select" onclick="selectTemplate('modern')">
+          Select this template
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function selectTemplate(templateName) {
+    document.getElementById("templateInput").value = templateName;
+    document.forms[0].submit();
+  }
+</script>
+
+{% endblock %}

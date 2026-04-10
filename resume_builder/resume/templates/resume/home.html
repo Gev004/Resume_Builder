@@ -1,0 +1,193 @@
+{% extends "resume/index.html" %}
+{% load static %}
+
+{% block title %}SkillBridge{% endblock %}
+
+{% block extra_head %}
+<link href="{% static 'resume/css/home.css' %}" rel="stylesheet">
+{% endblock  %}
+
+{% block body %}
+
+
+
+<!-- Top-left logo -->
+{% comment %} <div class="brand-bar">
+  <a href="{% url 'resume:home' %}" class="brand-pill">
+    <img src="{% static 'images/icon.png' %}" height="100" width="100" alt="SkillBridge">
+    <span>SkillBridge</span>
+  </a>
+</div> {% endcomment %}
+
+<!-- Top-right auth actions -->
+<div class="position-fixed top-0 end-0 m-3" style="z-index: 1000;">
+  {% if user.is_authenticated %}
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge rounded-pill text-bg-dark border border-secondary-subtle px-3 py-2">
+        <i class="bi bi-person-circle me-1"></i> {{ user.username }}
+      </span>
+      <a href="{% url 'myauth:logout' %}" class="btn btn-sm btn-outline-danger">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="hero-bg d-flex align-items-center">
+  <div class="container py-5">
+
+    <!-- HERO -->
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+
+        <!-- Main logo block -->
+        <div class="hero-logo-wrap">
+          <img
+            src="{% static 'images/logo.png' %}"
+            alt="SkillBridge Logo"
+            class="hero-logo"
+          >
+          <div class="hero-brand-text">
+            <p class="name mb-0">SkillBridge</p>
+            <div class="tagline">Bridge the Skill Gap</div>
+          </div>
+        </div>
+
+        {% if user.is_authenticated %}
+          <h1 class="display-5 fw-bold text-white mb-3">
+            Welcome back, <span class="text-success">{{ user.username }}</span>
+          </h1>
+          <p class="lead muted mb-4">
+            Build a strong resume and match it to jobs faster. Generate, refine, and track your applications from one place.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'resume:choose_template' %}" class="btn btn-success btn-lg">
+              <i class="bi bi-plus-circle me-1"></i> Create Resume
+            </a>
+            <a href="{% url 'resume:dashboard' %}" class="btn btn-primary btn-lg btn-glow">
+              <i class="bi bi-speedometer2 me-1"></i> Dashboard
+            </a>
+          </div>
+
+          <p class="tiny muted mt-3 mb-0">
+            Tip: Update your skills section → get better job match scores.
+          </p>
+
+        {% else %}
+          <h1 class="display-5 fw-bold text-white mb-3">
+            Create a <span class="text-success">professional resume</span> and match it to jobs
+          </h1>
+          <p class="lead muted mb-4">
+            Choose a template, build your resume, then get job matches based on your skills and experience.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'myauth:register' %}" class="btn btn-primary btn-lg btn-glow">
+              <i class="bi bi-person-plus me-1"></i> Get Started
+            </a>
+            <a href="{% url 'myauth:login' %}" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </a>
+          </div>
+
+          <p class="tiny muted mt-3 mb-0">
+            No credit card • Quick signup • Clean exports
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="col-lg-5">
+        <div class="glass rounded-4 p-4 p-lg-5">
+          <h5 class="text-white fw-semibold mb-3">
+            <i class="bi bi-diagram-3 me-2 text-success"></i> How it works
+          </h5>
+
+          <div class="d-grid gap-3">
+            <div class="glass rounded-3 p-3 soft-border card-hover">
+              <div class="d-flex gap-3">
+                <span class="badge rounded-circle text-bg-dark soft-border p-3">
+                  <i class="bi bi-layout-text-window-reverse"></i>
+                </span>
+                <div>
+                  <div class="text-white fw-semibold">1) Build your resume</div>
+                  <div class="muted tiny">Template-based editor with clean formatting.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-3 p-3 soft-border card-hover">
+              <div class="d-flex gap-3">
+                <span class="badge rounded-circle text-bg-dark soft-border p-3">
+                  <i class="bi bi-check2-square"></i>
+                </span>
+                <div>
+                  <div class="text-white fw-semibold">2) Get a match score</div>
+                  <div class="muted tiny">Compare your resume to job requirements.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass rounded-3 p-3 soft-border card-hover">
+              <div class="d-flex gap-3">
+                <span class="badge rounded-circle text-bg-dark soft-border p-3">
+                  <i class="bi bi-briefcase"></i>
+                </span>
+                <div>
+                  <div class="text-white fw-semibold">3) Track applications</div>
+                  <div class="muted tiny">Save jobs, notes, and your application status.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-light opacity-25 my-4">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="muted tiny">
+              <i class="bi bi-shield-check me-1 text-success"></i>
+              {% if user.is_authenticated %}Logged in{% else %}Secure login & user profiles{% endif %}
+            </div>
+            {% if user.is_authenticated %}
+              <a href="{% url 'resume:dashboard' %}" class="btn btn-outline-light btn-sm">
+                Open dashboard <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="row g-3 mt-4">
+      <div class="col-md-4">
+        <div class="glass rounded-4 p-4 soft-border card-hover h-100">
+          <div class="text-white fw-semibold mb-1">
+            <i class="bi bi-file-earmark-text me-2 text-info"></i> Resume Builder
+          </div>
+          <div class="muted tiny">Modern templates, structured sections, clean preview.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass rounded-4 p-4 soft-border card-hover h-100">
+          <div class="text-white fw-semibold mb-1">
+            <i class="bi bi-search me-2 text-warning"></i> Job Matching
+          </div>
+          <div class="muted tiny">Match score + missing skills + suggestions (your core feature).</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass rounded-4 p-4 soft-border card-hover h-100">
+          <div class="text-white fw-semibold mb-1">
+            <i class="bi bi-kanban me-2 text-success"></i> Application Tracker
+          </div>
+          <div class="muted tiny">Save jobs and track status: applied, interview, offer.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

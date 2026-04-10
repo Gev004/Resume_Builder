@@ -1,0 +1,170 @@
+{% load static %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="{% static 'resume/css/resume_template/classic.css' %}" rel="stylesheet">
+
+<div class="cvA4">
+  <div class="row g-0">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="col-md-4 cvLeft">
+
+      <div class="cvPhotoWrap">
+        {% if resume.photo %}
+          <img src="{{ resume.photo.url }}" alt="Profile photo">
+        {% else %}
+          <div class="h-100 d-flex align-items-center justify-content-center text-muted">
+            <i class="bi bi-person" style="font-size:48px;"></i>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="cvSideTitle">PERSONAL</div>
+
+      <div class="cvInfo">
+        {% if resume.phone %}
+          <div class="cvInfoRow">
+            <div class="cvInfoIcon"><i class="bi bi-telephone"></i></div>
+            <div>{{ resume.phone }}</div>
+          </div>
+        {% endif %}
+
+        {% if resume.email %}
+          <div class="cvInfoRow">
+            <div class="cvInfoIcon"><i class="bi bi-envelope"></i></div>
+            <div>{{ resume.email }}</div>
+          </div>
+        {% endif %}
+
+        {% if resume.linkedin or resume.github %}
+          <div class="cvInfoRow cvMiniLinks">
+{#            <div class="cvInfoIcon"><i class="bi bi-link-45deg"></i></div>#}
+            <div>
+              {% if resume.linkedin %}
+                <div><a href="{{ resume.linkedin }}" target="_blank" class="text-decoration-none">
+            <i class="bi bi-linkedin"></i> LinkedIn
+            </a></div>
+              {% endif %}
+              {% if resume.github %}
+                <div><a href="{{ resume.github }}" target="_blank" class="text-decoration-none">
+             <i class="bi bi-github"></i> GitHub
+           </a></div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="cvSideLine"></div>
+
+      {% if resume.show_education and educations %}
+        <div class="cvSideTitle">EDUCATION</div>
+        <div class="cvInfo">
+          {% for e in educations %}
+            <div class="cvEduItem">
+              <strong>{{ e.degree|default_if_none:"" }}</strong>
+              <div>{{ e.school_name }}</div>
+              {% if e.start_year and e.end_year %}<span>{{ e.start_year }}-{{ e.end_year }}</span>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if languages %}
+        <div class="cvSideLine"></div>
+        <div class="cvSideTitle">LANGUAGES</div>
+        <ul class="cvLangList">
+          {% for l in languages %}
+            <li>{{ l.name }}{% if l.level %} — {{ l.level }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <main class="col-md-8 cvRight">
+
+      <!-- NAME HEADER (like example) -->
+      <div class="cvNameBlock">
+        <h1 class="cvNameTop">{{ resume.full_name }}</h1>
+{#        <div class="cvNameScript">#}
+          {# optional: just repeats name in script style like the sample #}
+{#          {{ resume.full_name }}#}
+{#        </div>#}
+{#        <div class="cvJobTitle">#}
+{#          {% comment %}If later you add "job_title" field, show it here{% endcomment %}#}
+{#          PROFESSIONAL TITLE#}
+{#        </div>#}
+      </div>
+
+      {% if resume.show_summary and resume.summary %}
+        <section class="cvSection">
+          <div class="cvSectionTitle">SUMMARY</div>
+          <div class="cvSectionHr"></div>
+          <div class="cvInfo" style="font-size:13px; color: rgba(31,41,55,.9); white-space: pre-line;">
+            {{ resume.summary }}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if resume.show_experience and experiences %}
+        <section class="cvSection">
+          <div class="cvSectionTitle">EXPERIENCE</div>
+          <div class="cvSectionHr"></div>
+
+          {% for ex in experiences %}
+            <div class="cvExpItem">
+              <div class="cvExpHead">
+                <div class="cvExpRole">{{ ex.role }}</div>
+                <div class="cvExpMeta">
+                  {% if ex.company %}{{ ex.company }}{% endif %}
+                  {% if ex.start_date %} | {{ ex.start_date }}{% endif %}
+                  {% if ex.end_date %} – {{ ex.end_date }}{% endif %}
+                </div>
+              </div>
+
+              {% if ex.description %}
+                <ul class="cvBullets">
+                  {# If description is multi-line, we show it as one bullet block #}
+                  <li style="white-space: pre-line;">{{ ex.description }}</li>
+                </ul>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% if resume.show_skills and skills %}
+        <section class="cvSection">
+          <div class="cvSectionTitle">QUALIFICATIONS</div>
+          <div class="cvSectionHr"></div>
+          <div class="cvPills">
+            {% for s in skills %}
+              <span class="cvPill">{{ s.name }}</span>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if certificates %}
+        <section class="cvSection">
+          <div class="cvSectionTitle">CERTIFICATES</div>
+          <div class="cvSectionHr"></div>
+          <ul class="cvBullets">
+            {% for c in certificates %}
+              <li>
+                <strong>{{ c.title }}</strong>
+                {% if c.issuer %} — {{ c.issuer }}{% endif %}
+                {% if c.date %} ({{ c.date }}){% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+    </main>
+  </div>
+</div>

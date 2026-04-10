@@ -1,0 +1,135 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume</title>
+<link href="{% static 'resume/css/resume_template/minimal.css' %}" rel="stylesheet">
+</head>
+
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+
+      <h1 class="name">{{ resume.full_name }}</h1>
+
+      {% if resume.job_title %}
+        <p class="title">{{ resume.job_title }}</p>
+      {% endif %}
+
+      <p class="contact">
+        {% if resume.address %}{{ resume.address }} | {% endif %}
+        {% if resume.phone %}{{ resume.phone }} | {% endif %}
+        {% if resume.email %}{{ resume.email }}{% endif %}
+      </p>
+        {% if resume.github %}<a href="{{ resume.github }}" target="_blank"><i class="bi bi-github"></i></a>{% endif %}
+        {% if resume.linkedin %}<a href="{{ resume.linkedin }}" target="_blank"><i class="bi bi-linkedin"></i></a>{% endif %}
+    </div>
+
+    {% if resume.photo %}
+      <img class="photo" src="{{ resume.photo.url }}" alt="Photo">
+    {% endif %}
+  </div>
+
+  <!-- SUMMARY -->
+  {% if resume.show_summary and resume.summary %}
+  <div class="section">
+    <div class="section-title">Summary</div>
+    <div class="rule"></div>
+    <p class="summary" style="white-space:pre-line;">
+      {{ resume.summary }}
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- EXPERIENCE -->
+  {% if resume.show_experience and experiences %}
+  <div class="section">
+    <div class="section-title">Professional Experience</div>
+    <div class="rule"></div>
+
+    {% for ex in experiences %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-company">
+            {{ ex.role }}{% if ex.company %}, {{ ex.company }}{% endif %}
+          </div>
+          <div class="entry-dates">
+            {% if ex.start_date %}{{ ex.start_date }}{% endif %}
+            {% if ex.end_date %} — {{ ex.end_date }}{% endif %}
+          </div>
+        </div>
+
+        {% if ex.description %}
+          <ul class="bullets">
+            <li style="white-space:pre-line;">{{ ex.description }}</li>
+          </ul>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- EDUCATION -->
+  {% if resume.show_education and educations %}
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="rule"></div>
+
+    {% for e in educations %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-company">
+            {{ e.degree }}
+          </div>
+          <div class="entry-dates">
+            {{ e.start_year }}-{{ e.end_year }}
+          </div>
+        </div>
+        <div style="font-size:11px;color:#586270;">
+          {{ e.school_name }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- SKILLS -->
+  {% if resume.show_skills and skills %}
+  <div class="section">
+    <div class="section-title">Technical Skills</div>
+    <div class="rule"></div>
+
+    <div class="skills">
+      {% for s in skills %}
+        <div class="skill">{{ s.name }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- CERTIFICATES -->
+  {% if certificates %}
+  <div class="section">
+    <div class="section-title">Additional Information</div>
+    <div class="rule"></div>
+
+    <ul class="bullets">
+      {% for c in certificates %}
+        <li>
+          <strong>{{ c.title }}</strong>
+          {% if c.issuer %} — {{ c.issuer }}{% endif %}
+          {% if c.date %} ({{ c.date }}){% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+</div>
+</body>
+</html>

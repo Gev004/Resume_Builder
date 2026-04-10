@@ -1,0 +1,158 @@
+{% extends "myauth/base.html" %}
+{% block title %}Registration{% endblock %}
+{% load static %}
+
+{% block extra_head %}
+
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/all@3.5.0/tsparticles.all.min.js"></script>
+
+{% endblock %}
+
+{% block content %}
+
+<div id="tsparticles" class="fixed inset-0 -z-10"></div>
+
+<script>
+tsParticles.load("tsparticles", {
+  fullScreen: { enable: false },
+  particles: {
+    number: { value: 50, density: { enable: true, area: 800 } },
+    color: { value: ["#6366f1", "#a855f7", "#ec4899"] },
+    shape: { type: "circle" },
+    opacity: { value: 0.5, random: true },
+    size: { value: { min: 1, max: 4 } },
+    move: { enable: true, speed: 0.6, random: true }
+  },
+  interactivity: {
+    events: { onHover: { enable: true, mode: "grab" } },
+    modes: { grab: { distance: 180, links: { opacity: 0.4 } } }
+  }
+});
+</script>
+
+<div class="flex min-h-screen items-center justify-center px-4">
+  <div class="w-full max-w-5xl">
+    <div class="flex flex-col lg:flex-row rounded-3xl overflow-hidden backdrop-blur-2xl bg-gray-900/30 border border-gray-700/50 shadow-2xl">
+
+      <!-- LEFT -->
+      <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-950/70 via-purple-950/60 to-gray-950/80 items-center justify-center p-12">
+        <div class="text-center space-y-6">
+          <img src="{% static 'images/logo.png' %}" class="w-40 mx-auto">
+          <h1 class="text-5xl font-bold bg-gradient-to-r from-indigo-300 via-purple-400 to-pink-300 bg-clip-text text-transparent">
+            Create Account
+          </h1>
+          <p class="text-gray-300">Fast signup • Secure access</p>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="w-full lg:w-1/2 bg-gray-900/70 backdrop-blur-lg p-10">
+        <div class="max-w-md mx-auto space-y-8">
+
+          <div class="text-center">
+            <h2 class="text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">
+              Register
+            </h2>
+            <p class="text-gray-400 mt-2">Create your account</p>
+          </div>
+
+          <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="flex items-start gap-3 bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded-xl text-sm">
+              <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+              </svg>
+              <div>
+                {% for error in form.non_field_errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="flex flex-col">
+              <div class="relative">
+                <input
+                  type="{{ field.field.widget.input_type }}"
+                  name="{{ field.name }}"
+                  id="{{ field.id_for_label }}"
+                  value="{{ field.value|default_if_none:'' }}"
+                  placeholder=" "
+                  class="peer w-full px-4 pt-6 pb-2 {% if 'password' in field.name %}pr-12{% endif %}
+                  {% if field.errors %}
+                  bg-gray-800/50 border border-red-500 text-white focus:border-red-500 focus:ring-red-500
+                  {% else %}
+                  bg-gray-800/50 border border-gray-700 text-white focus:border-indigo-500 focus:ring-indigo-500
+                  {% endif %}
+                  rounded-xl outline-none transition"
+                />
+
+                <label
+                  for="{{ field.id_for_label }}"
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-base transition-all
+                  peer-focus:top-2 peer-focus:text-xs peer-focus:text-indigo-400
+                  peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-base
+                  peer-[&:not(:placeholder-shown)]:top-2 peer-[&:not(:placeholder-shown)]:text-xs">
+                  {{ field.label }}
+                </label>
+
+                {% if 'password' in field.name %}
+                <button
+                  type="button"
+                  class="togglePassword absolute right-4 top-[18px] text-gray-400 hover:text-indigo-300"
+                >
+                  👁
+                </button>
+                {% endif %}
+              </div>
+
+              {% if field.errors %}
+                {% for error in field.errors %}
+                <div class="flex items-center gap-2 text-red-400 text-sm mt-2">
+                  <span>⚠️</span>
+                  <span>{{ error }}</span>
+                </div>
+                {% endfor %}
+              {% endif %}
+            </div>
+            {% endfor %}
+
+            <button
+              type="submit"
+              class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl shadow-lg transition">
+              Register
+            </button>
+          </form>
+
+          <p class="text-center text-gray-400">
+            Already have an account?
+            <a href="{% url 'myauth:login' %}" class="text-indigo-400 hover:text-indigo-300">
+              Login
+            </a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.togglePassword').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = btn.closest('.relative').querySelector('input');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+});
+
+document.querySelector("form").addEventListener("submit", function() {
+  this.querySelector("button").innerText = "Creating account...";
+});
+</script>
+
+{% endblock %}

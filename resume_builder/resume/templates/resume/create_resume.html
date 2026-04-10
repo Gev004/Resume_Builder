@@ -1,0 +1,901 @@
+{% extends "resume/index.html" %}
+{% load static %}
+
+{% block title %}Resume{% endblock %}
+
+{% block extra_head %}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tsparticles/all@3.5.0/tsparticles.all.min.js"></script>
+  <link rel="stylesheet" href="{% static 'resume/css/create_resume.css' %}">
+{% endblock %}
+
+{% block body %}
+<div id="tsparticles"></div>
+
+<div class="min-h-screen px-4 py-10">
+  <div class="mx-auto max-w-5xl">
+
+    <!-- HERO -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm text-white/80 border border-white/10">
+        <i class="bi bi-stars text-violet-300"></i>
+        Resume Maker + Job Matcher
+      </div>
+
+      <h1 class="mt-4 text-3xl md:text-5xl font-bold tracking-tight">
+        <span class="bg-gradient-to-r from-indigo-300 via-violet-300 to-pink-300 bg-clip-text text-transparent">
+          {% if is_edit %}Edit your resume{% else %}Create your resume{% endif %}
+        </span>
+      </h1>
+
+      <p class="mt-3 text-white/65 max-w-2xl mx-auto">
+        Clean layout, premium dark-glass design, same functionality.
+      </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" novalidate class="space-y-6">
+      {% csrf_token %}
+
+      {% if form.errors or skill_fs.errors or edu_fs.errors or exp_fs.errors or lang_fs.errors or cert_fs.errors %}
+      <div class="glass-soft p-5 border border-red-500/30">
+        <div class="flex items-start gap-3">
+          <div class="h-10 w-10 rounded-2xl bg-red-500/15 text-red-200 grid place-items-center border border-white/10">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+
+          <div class="text-red-100 w-full">
+            <div class="font-semibold">Please fix the errors below</div>
+
+            <ul class="mt-2 text-sm text-red-200/90 space-y-1">
+
+              <!-- Main form errors -->
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <li>• {{ field.label }}: {{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+
+              <!-- Non-field errors -->
+              {% for error in form.non_field_errors %}
+                <li>• {{ error }}</li>
+              {% endfor %}
+
+              <!-- Formsets -->
+              {% for fs in skill_fs.forms %}
+                {% for field in fs %}
+                  {% for error in field.errors %}
+                    <li>• Skill: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+              {% endfor %}
+
+              {% for fs in edu_fs.forms %}
+                {% for field in fs %}
+                  {% for error in field.errors %}
+                    <li>• Education: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+              {% endfor %}
+
+              {% for fs in exp_fs.forms %}
+                {% for field in fs %}
+                  {% for error in field.errors %}
+                    <li>• Experience: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+              {% endfor %}
+
+              {% for fs in lang_fs.forms %}
+                {% for field in fs %}
+                  {% for error in field.errors %}
+                    <li>• Language: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+              {% endfor %}
+
+              {% for fs in cert_fs.forms %}
+                {% for field in fs %}
+                  {% for error in field.errors %}
+                    <li>• Certificate: {{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+              {% endfor %}
+
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- BASIC INFO -->
+      <section class="glass p-6 md:p-8">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+              <span class="h-10 w-10 rounded-2xl bg-violet-500/15 text-violet-200 grid place-items-center border border-white/10">
+                <i class="bi bi-person"></i>
+              </span>
+              Basic information
+            </h2>
+            <p class="text-white/60 text-sm mt-1">Header details for your resume.</p>
+          </div>
+          <div class="hidden md:flex items-center gap-2 text-white/60 text-sm">
+            <i class="bi bi-shield-check text-emerald-300"></i>
+            Autosave happens on submit
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div class="relative field glass-soft p-3 lift transition">
+            <input type="text"
+              class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                     focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 transition"
+              name="{{ form.full_name.html_name }}"
+              value="{{ form.full_name.value|default_if_none:'' }}"
+              placeholder=" " />
+            <label class="absolute left-7 top-6 text-white/55 text-sm pointer-events-none">Full name</label>
+          </div>
+
+          <div class="relative field glass-soft p-3 lift transition">
+            <input type="email"
+              class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                     focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 transition"
+              name="{{ form.email.html_name }}"
+              value="{{ form.email.value|default_if_none:'' }}"
+              placeholder=" " />
+            <label class="absolute left-7 top-6 text-white/55 text-sm pointer-events-none">Email</label>
+          </div>
+
+          <div class="relative field glass-soft p-3 lift transition">
+            <input type="text"
+              class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                     focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 transition"
+              name="{{ form.phone.html_name }}"
+              value="{{ form.phone.value|default_if_none:'' }}"
+              placeholder=" " />
+            <label class="absolute left-7 top-6 text-white/55 text-sm pointer-events-none">Phone</label>
+          </div>
+
+          <div class="relative field glass-soft p-3 lift transition">
+            <input type="url"
+              class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                     focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 transition"
+              name="{{ form.linkedin.html_name }}"
+              value="{{ form.linkedin.value|default_if_none:'' }}"
+              placeholder=" " />
+            <label class="absolute left-7 top-6 text-white/55 text-sm pointer-events-none">LinkedIn (optional)</label>
+          </div>
+
+          <div class="relative field glass-soft p-3 lift transition">
+            <input type="url"
+              class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                     focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 transition"
+              name="{{ form.github.html_name }}"
+              value="{{ form.github.value|default_if_none:'' }}"
+              placeholder=" " />
+            <label class="absolute left-7 top-6 text-white/55 text-sm pointer-events-none">GitHub (optional)</label>
+          </div>
+
+          <div class="glass-soft p-4 lift transition">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-white/85 font-semibold">Photo (optional)</div>
+              <i class="bi bi-image text-white/50"></i>
+            </div>
+            <input type="file"
+              class="block w-full text-sm text-white/70 file:mr-4 file:rounded-xl file:border-0
+                     file:bg-violet-600 file:px-4 file:py-2 file:text-white file:font-semibold
+                     hover:file:bg-violet-500 transition"
+              name="{{ form.photo.html_name }}" accept="image/*" />
+          </div>
+
+          <div class="md:col-span-2 relative field glass-soft p-3 lift transition" id="section-summary">
+            <textarea
+              class="w-full min-h-[140px] rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                     focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/25 transition"
+              name="{{ form.summary.html_name }}" rows="4" placeholder=" ">{{ form.summary.value|default_if_none:'' }}</textarea>
+            <label class="absolute left-7 top-6 text-white/55 text-sm pointer-events-none">Summary</label>
+          </div>
+
+          <!-- Toggles -->
+          <div class="md:col-span-2 glass-soft p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-white font-semibold flex items-center gap-2">
+                <i class="bi bi-sliders text-violet-300"></i>
+                Visibility settings
+              </div>
+              <div class="text-white/50 text-sm">Hide/Show sections in final resume</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between">
+                <span class="text-white/80 text-sm">Skills</span>
+                <input class="h-5 w-5 accent-violet-500" type="checkbox" id="toggle-skills"
+                  name="{{ form.show_skills.html_name }}" {% if form.show_skills.value %}checked{% endif %}>
+              </label>
+
+              <label class="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between">
+                <span class="text-white/80 text-sm">Education</span>
+                <input class="h-5 w-5 accent-violet-500" type="checkbox" id="toggle-education"
+                  name="{{ form.show_education.html_name }}" {% if form.show_education.value %}checked{% endif %}>
+              </label>
+
+              <label class="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between">
+                <span class="text-white/80 text-sm">Experience</span>
+                <input class="h-5 w-5 accent-violet-500" type="checkbox" id="toggle-experience"
+                  name="{{ form.show_experience.html_name }}" {% if form.show_experience.value %}checked{% endif %}>
+              </label>
+
+              <label class="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between">
+                <span class="text-white/80 text-sm">Certificates</span>
+                <input class="h-5 w-5 accent-violet-500" type="checkbox" id="toggle-certificates"
+                  name="{{ form.show_certificates.html_name }}"
+                  {% if form.show_certificates.value %}checked{% endif %}>
+              </label>
+
+              <label class="bg-white/5 border border-white/10 rounded-2xl px-4 py-3 flex items-center justify-between">
+                <span class="text-white/80 text-sm">Summary</span>
+                <input class="h-5 w-5 accent-violet-500" type="checkbox" id="toggle-summary"
+                  name="{{ form.show_summary.html_name }}"
+                  {% if form.show_summary.value %}checked{% endif %}>
+            </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION HEADER HELPER (reusable visual style) -->
+      {% comment %} Utility: section header row style is repeated below {% endcomment %}
+
+      <!-- SKILLS -->
+      <section class="glass p-6 md:p-8" id="section-skills">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+              <span class="h-10 w-10 rounded-2xl bg-emerald-500/15 text-emerald-200 grid place-items-center border border-white/10">
+                <i class="bi bi-lightning-charge"></i>
+              </span>
+              Skills
+            </h2>
+            <p class="text-white/60 text-sm mt-1">Add your top technical + soft skills.</p>
+          </div>
+
+          <button type="button" id="add-skill"
+            class="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-white font-semibold
+                   hover:bg-emerald-500 transition shadow-lg shadow-emerald-600/20">
+            <i class="bi bi-plus-circle"></i> Add
+          </button>
+        </div>
+
+        {{ skill_fs.management_form }}
+
+        <div id="skills-container" class="space-y-3">
+          {% for f in skill_fs %}
+            <div class="form-row skill-row glass-soft p-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center lift transition">
+              <div class="relative field flex-1">
+                <input type="text"
+                  class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                         focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/25 transition"
+                  name="{{ f.name.html_name }}"
+                  value="{{ f.name.value|default_if_none:'' }}"
+                  placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Skill</label>
+                {{ f.id }}
+                <div class="hidden">{{ f.DELETE }}</div>
+              </div>
+
+              <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <template id="skill-empty-form">
+          <div class="form-row skill-row glass-soft p-3 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center lift transition">
+            <div class="relative field flex-1">
+              <input type="text"
+                class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                       focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/25 transition"
+                name="skills-__prefix__-name" placeholder=" " />
+              <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Skill</label>
+              <input type="hidden" name="skills-__prefix__-id" id="id_skills-__prefix__-id">
+              <div class="hidden">
+                <input type="checkbox" name="skills-__prefix__-DELETE" id="id_skills-__prefix__-DELETE">
+              </div>
+            </div>
+
+            <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </template>
+
+        <p class="mt-3 text-sm text-white/55">You must keep at least one skill row.</p>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="glass p-6 md:p-8" id="section-education">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+              <span class="h-10 w-10 rounded-2xl bg-indigo-500/15 text-indigo-200 grid place-items-center border border-white/10">
+                <i class="bi bi-mortarboard"></i>
+              </span>
+              Education
+            </h2>
+            <p class="text-white/60 text-sm mt-1">School, degree and years.</p>
+          </div>
+
+          <button type="button" id="add-edu"
+            class="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-4 py-2 text-white font-semibold
+                   hover:bg-indigo-500 transition shadow-lg shadow-indigo-600/20">
+            <i class="bi bi-plus-circle"></i> Add
+          </button>
+        </div>
+
+        {{ edu_fs.management_form }}
+
+        <div id="edu-container" class="space-y-3">
+          {% for f in edu_fs %}
+            <div class="form-row edu-row glass-soft p-3 lift transition">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-5 relative field">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                         name="{{ f.school_name.html_name }}" value="{{ f.school_name.value|default_if_none:'' }}" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">School</label>
+                  {{ f.id }}
+                  <div class="hidden">{{ f.DELETE }}</div>
+                </div>
+
+                <div class="md:col-span-3 relative field">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                         name="{{ f.degree.html_name }}" value="{{ f.degree.value|default_if_none:'' }}" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Degree</label>
+                </div>
+
+                <div class="md:col-span-3 flex gap-3 items-center">
+                  <div class="relative field flex-1">
+                    <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                               focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                           name="{{ f.year.html_name }}" value="{% if f.start_year.value or f.end_year.value %}{{ f.start_year.value }}-{{ f.end_year.value }}{% endif %}" placeholder="2022-2026" />
+                    <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Years</label>
+                  </div>
+
+                  <button type="button"
+                          class="remove-row absolute right-2 top-1/2 -translate-y-1/2
+                                 rounded-2xl bg-red-500/15 text-red-200 px-4 py-3
+                                 hover:bg-red-500/25 transition">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <template id="edu-empty-form">
+          <div class="form-row edu-row glass-soft p-3 lift transition">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-5 relative field">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                       name="edu-__prefix__-school_name" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">School</label>
+                <input type="hidden" name="edu-__prefix__-id" id="id_edu-__prefix__-id">
+                <div class="hidden">
+                  <input type="checkbox" name="edu-__prefix__-DELETE" id="id_edu-__prefix__-DELETE">
+                </div>
+              </div>
+
+              <div class="md:col-span-3 relative field">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                       name="edu-__prefix__-degree" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Degree</label>
+              </div>
+
+              <div class="md:col-span-3 flex gap-3 items-center">
+                <div class="relative field flex-1">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                         name="edu-__prefix__-year" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Years</label>
+                </div>
+
+                <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <p class="mt-3 text-sm text-white/55">You must keep at least one education row.</p>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="glass p-6 md:p-8" id="section-experience">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+              <span class="h-10 w-10 rounded-2xl bg-pink-500/15 text-pink-200 grid place-items-center border border-white/10">
+                <i class="bi bi-briefcase"></i>
+              </span>
+              Experience
+            </h2>
+            <p class="text-white/60 text-sm mt-1">Company, role, dates and description.</p>
+          </div>
+
+          <button type="button" id="add-exp"
+            class="inline-flex items-center gap-2 rounded-full bg-pink-600 px-4 py-2 text-white font-semibold
+                   hover:bg-pink-500 transition shadow-lg shadow-pink-600/20">
+            <i class="bi bi-plus-circle"></i> Add
+          </button>
+        </div>
+
+        {{ exp_fs.management_form }}
+
+        <div id="exp-container" class="space-y-3">
+          {% for f in exp_fs %}
+            <div class="form-row exp-row glass-soft p-4 lift transition">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-3 relative field">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                         name="{{ f.company.html_name }}" value="{{ f.company.value|default_if_none:'' }}" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Company</label>
+                  {{ f.id }}
+                  <div class="hidden">{{ f.DELETE }}</div>
+                </div>
+
+                <div class="md:col-span-3 relative field">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                         name="{{ f.role.html_name }}" value="{{ f.role.value|default_if_none:'' }}" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Role</label>
+                </div>
+
+                <div class="md:col-span-2 relative field">
+                  <input type="month"
+                        class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                        name="{{ f.start_date.html_name }}"
+                        value="{{ f.start_date.value|date:'Y-m' }}"
+                        placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Start</label>
+                </div>
+
+                <div class="md:col-span-2 relative field">
+                  <input type="month"
+                        class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                        name="{{ f.end_date.html_name }}"
+                        value="{{ f.end_date.value|date:'Y-m' }}"
+                        placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">End</label>
+                </div>
+
+                <div class="md:col-span-2 flex justify-end">
+                  <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+
+                <div class="md:col-span-12 relative field">
+                  <textarea class="w-full min-h-[90px] rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                   focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                            name="{{ f.description.html_name }}" rows="2" placeholder=" ">{{ f.description.value|default_if_none:'' }}</textarea>
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Description</label>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <template id="exp-empty-form">
+          <div class="form-row exp-row glass-soft p-4 lift transition">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-3 relative field">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                       name="exp-__prefix__-company" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Company</label>
+                <input type="hidden" name="exp-__prefix__-id" id="id_exp-__prefix__-id">
+                <div class="hidden">
+                  <input type="checkbox" name="exp-__prefix__-DELETE" id="id_exp-__prefix__-DELETE">
+                </div>
+              </div>
+
+              <div class="md:col-span-3 relative field">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                       name="exp-__prefix__-role" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Role</label>
+              </div>
+
+              <div class="md:col-span-2 relative field">
+                <input type="date" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                       name="exp-__prefix__-start_date" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Start</label>
+              </div>
+
+              <div class="md:col-span-2 relative field">
+                <input type="date" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                       name="exp-__prefix__-end_date" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">End</label>
+              </div>
+
+              <div class="md:col-span-2 flex justify-end">
+                <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+
+              <div class="md:col-span-12 relative field">
+                <textarea class="w-full min-h-[90px] rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                 focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
+                          name="exp-__prefix__-description" rows="2" placeholder=" "></textarea>
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Description</label>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <p class="mt-3 text-sm text-white/55">You must keep at least one experience row.</p>
+      </section>
+
+      <!-- LANGUAGES -->
+      <section class="glass p-6 md:p-8">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+              <span class="h-10 w-10 rounded-2xl bg-sky-500/15 text-sky-200 grid place-items-center border border-white/10">
+                <i class="bi bi-translate"></i>
+              </span>
+              Languages
+            </h2>
+            <p class="text-white/60 text-sm mt-1">Language + level.</p>
+          </div>
+
+          <button type="button" id="add-lang"
+            class="inline-flex items-center gap-2 rounded-full bg-sky-600 px-4 py-2 text-white font-semibold
+                   hover:bg-sky-500 transition shadow-lg shadow-sky-600/20">
+            <i class="bi bi-plus-circle"></i> Add
+          </button>
+        </div>
+
+        {{ lang_fs.management_form }}
+
+        <div id="lang-container" class="space-y-3">
+          {% for f in lang_fs %}
+            <div class="form-row lang-row glass-soft p-3 flex flex-col md:flex-row gap-3 items-stretch md:items-center lift transition">
+              <div class="relative field md:w-1/2">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/25 transition"
+                       name="{{ f.name.html_name }}" value="{{ f.name.value|default_if_none:'' }}" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Language</label>
+                {{ f.id }}
+                <div class="hidden">{{ f.DELETE }}</div>
+              </div>
+
+              <div class="relative field flex-1">
+                <select
+                  name="{{ f.level.html_name }}"
+                  class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                         focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/25 transition appearance-none"
+                  required
+                >
+                  <option value="A1" {% if f.level.value == "A1" %}selected{% endif %}>A1</option>
+                  <option value="A2" {% if f.level.value == "A2" %}selected{% endif %}>A2</option>
+                  <option value="B1" {% if f.level.value == "B1" %}selected{% endif %}>B1</option>
+                  <option value="B2" {% if f.level.value == "B2" %}selected{% endif %}>B2</option>
+                  <option value="C1" {% if f.level.value == "C1" %}selected{% endif %}>C1</option>
+                  <option value="C2" {% if f.level.value == "C2" %}selected{% endif %}>C2</option>
+                  <option value="Native" {% if f.level.value == "Native" %}selected{% endif %}>Native</option>
+                </select>
+              
+                <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/60">
+                  <i class="bi bi-chevron-down"></i>
+                </span>
+              
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none transition-all duration-200">
+                  Level
+                </label>
+              </div>
+
+              <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <template id="lang-empty-form">
+          <div class="form-row lang-row glass-soft p-3 flex flex-col md:flex-row gap-3 items-stretch md:items-center lift transition">
+            <div class="relative field md:w-1/2">
+              <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                         focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/25 transition"
+                     name="lang-__prefix__-name" placeholder=" " />
+              <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Language</label>
+              <input type="hidden" name="lang-__prefix__-id" id="id_lang-__prefix__-id">
+              <div class="hidden">
+                <input type="checkbox" name="lang-__prefix__-DELETE" id="id_lang-__prefix__-DELETE">
+              </div>
+            </div>
+
+            <div class="relative field flex-1">
+              <select
+                name="{{ f.level.html_name }}"
+                class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                       focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/25 transition appearance-none"
+                required
+              >
+                <option value="A1" {% if f.level.value == "A1" %}selected{% endif %}>A1</option>
+                <option value="A2" {% if f.level.value == "A2" %}selected{% endif %}>A2</option>
+                <option value="B1" {% if f.level.value == "B1" %}selected{% endif %}>B1</option>
+                <option value="B2" {% if f.level.value == "B2" %}selected{% endif %}>B2</option>
+                <option value="C1" {% if f.level.value == "C1" %}selected{% endif %}>C1</option>
+                <option value="C2" {% if f.level.value == "C2" %}selected{% endif %}>C2</option>
+                <option value="Native" {% if f.level.value == "Native" %}selected{% endif %}>Native</option>
+              </select>
+            
+              <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/60">
+                <i class="bi bi-chevron-down"></i>
+              </span>
+            
+              <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none transition-all duration-200">
+                Level
+              </label>
+            </div>
+
+            <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </template>
+
+        <p class="mt-3 text-sm text-white/55">You must keep at least one language row.</p>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="glass p-6 md:p-8" id="section-certificates">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold text-white flex items-center gap-3">
+              <span class="h-10 w-10 rounded-2xl bg-amber-500/15 text-amber-200 grid place-items-center border border-white/10">
+                <i class="bi bi-award"></i>
+              </span>
+              Certificates
+            </h2>
+            <p class="text-white/60 text-sm mt-1">Title, issuer and year.</p>
+          </div>
+
+          <button type="button" id="add-cert"
+            class="inline-flex items-center gap-2 rounded-full bg-amber-600 px-4 py-2 text-white font-semibold
+                   hover:bg-amber-500 transition shadow-lg shadow-amber-600/20">
+            <i class="bi bi-plus-circle"></i> Add
+          </button>
+        </div>
+
+        {{ cert_fs.management_form }}
+
+        <div id="cert-container" class="space-y-3">
+          {% for f in cert_fs %}
+            <div class="form-row cert-row glass-soft p-3 lift transition">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-5 relative field">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-amber-400/60 focus:ring-2 focus:ring-amber-500/25 transition"
+                         name="{{ f.title.html_name }}" value="{{ f.title.value|default_if_none:'' }}" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Title</label>
+                  {{ f.id }}
+                  <div class="hidden">{{ f.DELETE }}</div>
+                </div>
+
+                <div class="md:col-span-4 relative field">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-amber-400/60 focus:ring-2 focus:ring-amber-500/25 transition"
+                         name="{{ f.issuer.html_name }}" value="{{ f.issuer.value|default_if_none:'' }}" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Issuer</label>
+                </div>
+
+                <div class="md:col-span-3 flex gap-3 items-center">
+                  <div class="relative field flex-1">
+                    <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                               focus:border-amber-400/60 focus:ring-2 focus:ring-amber-500/25 transition"
+                           name="{{ f.date.html_name }}" value="{{ f.date.value|default_if_none:'' }}" placeholder=" " />
+                    <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Year</label>
+                  </div>
+
+                  <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <template id="cert-empty-form">
+          <div class="form-row cert-row glass-soft p-3 lift transition">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-5 relative field">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-amber-400/60 focus:ring-2 focus:ring-amber-500/25 transition"
+                       name="cert-__prefix__-title" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Title</label>
+                <input type="hidden" name="cert-__prefix__-id" id="id_cert-__prefix__-id">
+                <div class="hidden">
+                  <input type="checkbox" name="cert-__prefix__-DELETE" id="id_cert-__prefix__-DELETE">
+                </div>
+              </div>
+
+              <div class="md:col-span-4 relative field">
+                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                           focus:border-amber-400/60 focus:ring-2 focus:ring-amber-500/25 transition"
+                       name="cert-__prefix__-issuer" placeholder=" " />
+                <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Issuer</label>
+              </div>
+
+              <div class="md:col-span-3 flex gap-3 items-center">
+                <div class="relative field flex-1">
+                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                             focus:border-amber-400/60 focus:ring-2 focus:ring-amber-500/25 transition"
+                         name="cert-__prefix__-date" placeholder=" " />
+                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Year</label>
+                </div>
+
+                <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <p class="mt-3 text-sm text-white/55">You must keep at least one certificate row.</p>
+      </section>
+
+      <!-- SAVE BUTTON -->
+      <button type="submit"
+        class="w-full rounded-2xl py-4 font-semibold text-white
+               bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500
+               transition shadow-xl shadow-violet-600/25">
+        {% if is_edit %}Update Resume{% else %}Save Resume{% endif %}
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  tsParticles.load("tsparticles", {
+    fullScreen: { enable: true },
+    particles: {
+      number: { value: 60, density: { enable: true, area: 900 } },
+      color: { value: ["#6366f1", "#a855f7", "#22c55e"] },
+      shape: { type: "circle" },
+      opacity: { value: 0.35, random: true, animation: { enable: true, speed: 0.8 } },
+      size: { value: { min: 1, max: 4 } },
+      move: { enable: true, speed: 0.7, random: true, outModes: { default: "out" } }
+    },
+    interactivity: {
+      events: { onHover: { enable: true, mode: "grab" } },
+      modes: { grab: { distance: 160, links: { opacity: 0.35 } } }
+    }
+  });
+</script>
+
+<script>
+  function addForm(prefix, containerId, emptyTemplateId) {
+    const totalEl = document.querySelector(`#id_${prefix}-TOTAL_FORMS`);
+    const container = document.getElementById(containerId);
+    const tmpl = document.getElementById(emptyTemplateId).innerHTML;
+
+    if (!totalEl || !container) return;
+
+    const index = parseInt(totalEl.value, 10);
+    const html = tmpl.replaceAll("__prefix__", index);
+
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = html;
+    container.appendChild(wrapper.firstElementChild);
+
+    totalEl.value = index + 1;
+  }
+
+  function markDeleteOrRemove(rowEl, prefix, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const rows = container.querySelectorAll(".form-row");
+    if (rows.length <= 1) return;
+
+    const del = rowEl.querySelector(`input[name^="${prefix}-"][name$="-DELETE"]`);
+    if (del) {
+      del.checked = true;
+      rowEl.style.display = "none";
+      return;
+    }
+    rowEl.remove();
+  }
+
+  document.getElementById("add-skill")?.addEventListener("click", () =>
+    addForm("skills", "skills-container", "skill-empty-form")
+  );
+  document.getElementById("add-edu")?.addEventListener("click", () =>
+    addForm("edu", "edu-container", "edu-empty-form")
+  );
+  document.getElementById("add-exp")?.addEventListener("click", () =>
+    addForm("exp", "exp-container", "exp-empty-form")
+  );
+  document.getElementById("add-lang")?.addEventListener("click", () =>
+    addForm("lang", "lang-container", "lang-empty-form")
+  );
+  document.getElementById("add-cert")?.addEventListener("click", () =>
+    addForm("cert", "cert-container", "cert-empty-form")
+  );
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".remove-row");
+    if (!btn) return;
+
+    const row = btn.closest(".form-row");
+    if (!row) return;
+
+    if (row.classList.contains("skill-row")) markDeleteOrRemove(row, "skills", "skills-container");
+    else if (row.classList.contains("edu-row")) markDeleteOrRemove(row, "edu", "edu-container");
+    else if (row.classList.contains("exp-row")) markDeleteOrRemove(row, "exp", "exp-container");
+    else if (row.classList.contains("lang-row")) markDeleteOrRemove(row, "lang", "lang-container");
+    else if (row.classList.contains("cert-row")) markDeleteOrRemove(row, "cert", "cert-container");
+  });
+
+  function bindToggle(checkboxId, sectionId) {
+    const checkbox = document.getElementById(checkboxId);
+    const section = document.getElementById(sectionId);
+    if (!checkbox || !section) return;
+
+    section.style.display = checkbox.checked ? "block" : "none";
+    checkbox.addEventListener("change", () => {
+      section.style.display = checkbox.checked ? "block" : "none";
+    });
+  }
+
+  bindToggle("toggle-skills", "section-skills");
+  bindToggle("toggle-education", "section-education");
+  bindToggle("toggle-experience", "section-experience");
+  bindToggle("toggle-certificates", "section-certificates");
+  bindToggle("toggle-summary", "section-summary");
+
+  function initFloatingSelects(root = document) {
+  root.querySelectorAll(".field select").forEach((sel) => {
+    const update = () => {
+      if (sel.value && sel.value !== "") sel.classList.add("has-value");
+      else sel.classList.remove("has-value");
+    };
+
+    update();
+    sel.addEventListener("change", update);
+  });
+}
+
+// run on page load
+document.addEventListener("DOMContentLoaded", () => initFloatingSelects());
+
+// after adding a new form row, call it again for that container
+const oldAddForm = addForm;
+addForm = function(prefix, containerId, emptyTemplateId) {
+  oldAddForm(prefix, containerId, emptyTemplateId);
+  const container = document.getElementById(containerId);
+  if (container) initFloatingSelects(container);
+};
+</script>
+{% endblock %}

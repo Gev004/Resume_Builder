@@ -1,0 +1,160 @@
+{% load static %}
+
+<head>
+  <link rel="stylesheet" href="{% static 'resume/css/resume_template/modern.css' %}">
+</head>
+
+<div class="modern-resume">
+
+
+  <div class="cv-shell">
+    <div class="cv-frame">
+      <div class="cv-grid">
+
+        <div class="cv-card">
+          <div class="top">
+            {% if resume.photo %}
+              <img src="{{ resume.photo.url }}" class="photo" alt="Profile photo">
+            {% else %}
+              <div class="photo placeholder">No photo</div>
+            {% endif %}
+
+            <div>
+              <h1 class="name">{{ resume.full_name }}</h1>
+            </div>
+          </div>
+
+          <div class="contact px-2 pb-2">
+            {% if resume.phone %}
+              <div class="contact-row"><i class="bi bi-telephone"></i> {{ resume.phone }}</div>
+            {% endif %}
+            {% if resume.email %}
+              <div class="contact-row"><i class="bi bi-envelope"></i> {{ resume.email }}</div>
+            {% endif %}
+
+            <div class="link-row">
+              {% if resume.linkedin %}
+                <a class="pill-link" href="{{ resume.linkedin }}" target="_blank" rel="noopener">
+                  <i class="bi bi-linkedin"></i> LinkedIn
+                </a>
+              {% endif %}
+              {% if resume.github %}
+                <a class="pill-link" href="{{ resume.github }}" target="_blank" rel="noopener">
+                  <i class="bi bi-github"></i> GitHub
+                </a>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if resume.show_education and educations %}
+            <div class="mt-3 px-2">
+              <div class="cv-title"><span class="dot"></span><span>EDUCATION</span></div>
+              {% for e in educations %}
+                <div class="item">
+                  <div class="item-top">
+                    <div>
+                      <div class="item-title">{{ e.school_name }}</div>
+                      {% if e.degree %}<div class="item-sub">{{ e.degree }}</div>{% endif %}
+                    </div>
+                    {% if e.start_year and e.end_year %}<div class="item-date">{{ e.start_year }}-{{ e.end_year }}</div>{% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if languages %}
+            <div class="mt-3 px-2">
+              <div class="cv-title"><span class="dot"></span><span>LANGUAGE SKILLS</span></div>
+              {% for l in languages %}
+                <div class="lang-row">
+                  <div>
+                    <div class="item-title" style="font-size:13px;">{{ l.name }}</div>
+                    {% if l.level %}<div class="item-sub">Level: {{ l.level }}</div>{% endif %}
+                  </div>
+                  <div class="bar">
+                    <span style="
+                      width:
+                      {% if l.level %}
+                        {% if l.level|lower == 'a1' %}25%
+                        {% elif l.level|lower == 'a2' %}35%
+                        {% elif l.level|lower == 'b1' %}55%
+                        {% elif l.level|lower == 'b2' %}70%
+                        {% elif l.level|lower == 'c1' %}85%
+                        {% elif l.level|lower == 'c2' %}95%
+                        {% elif l.level|lower == 'native' %}100%
+                        {% else %}60%{% endif %}
+                      {% else %}60%{% endif %}
+                    "></span>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div style="display:grid; gap:18px;">
+          {% if resume.show_summary and resume.summary %}
+            <div class="cv-card">
+              <div class="cv-title"><span class="dot"></span><span>ABOUT ME</span></div>
+              <div class="desc">{{ resume.summary }}</div>
+            </div>
+          {% endif %}
+
+          {% if resume.show_skills and skills %}
+            <div class="cv-card">
+              <div class="cv-title"><span class="dot"></span><span>PERSONAL SKILLS</span></div>
+              <div class="chips">
+                {% for s in skills %}
+                  <span class="chip">{{ s.name }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if resume.show_experience and experiences %}
+            <div class="cv-card">
+              <div class="cv-title"><span class="dot"></span><span>WORK EXPERIENCE</span></div>
+              {% for ex in experiences %}
+                <div class="item">
+                  <div class="item-top">
+                    <div>
+                      <div class="item-title">{{ ex.role }}</div>
+                      {% if ex.company %}<div class="item-sub">{{ ex.company }}</div>{% endif %}
+                    </div>
+                    <div class="item-date">
+                      {% if ex.start_date %}{{ ex.start_date }}{% endif %}
+                      {% if ex.end_date %} – {{ ex.end_date }}{% endif %}
+                    </div>
+                  </div>
+
+                  {% if ex.description %}
+                    <div class="desc">{{ ex.description }}</div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if certificates %}
+            <div class="cv-card">
+              <div class="cv-title"><span class="dot"></span><span>CERTIFICATES</span></div>
+              {% for c in certificates %}
+                <div class="item">
+                  <div class="item-top">
+                    <div>
+                      <div class="item-title">{{ c.title }}</div>
+                      {% if c.issuer %}<div class="item-sub">{{ c.issuer }}</div>{% endif %}
+                    </div>
+                    {% if c.date %}<div class="item-date">{{ c.date }}</div>{% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

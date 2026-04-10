@@ -1,0 +1,205 @@
+  :root{
+    --bg:#ffffff;
+    --sidebar:#e9e3d9;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --accent:#bfae9a;
+    --line:#ddd3c7;
+  }
+
+  .cvA4{
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+  }
+
+  .cvLeft{
+    background: var(--sidebar);
+    padding: 26px 22px;
+    min-height: 100%;
+  }
+
+  .cvRight{
+    padding: 28px 30px;
+  }
+
+  /* photo block */
+  .cvPhotoWrap{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: rgba(255,255,255,.5);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.06);
+    margin-bottom: 18px;
+  }
+  .cvPhotoWrap img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display:block;
+  }
+
+  .cvSideTitle{
+    font-family: Inter, Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    color: rgba(31,41,55,.85);
+    margin: 18px 0 10px;
+  }
+
+  .cvSideLine{
+    height: 1px;
+    background: rgba(0,0,0,.08);
+    margin: 12px 0;
+  }
+
+  .cvInfo{
+    font-family: Inter, Arial, sans-serif;
+    font-size: 13px;
+    color: rgba(31,41,55,.88);
+    line-height: 1.55;
+  }
+  .cvInfoRow{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin: 8px 0;
+  }
+  .cvInfoIcon{
+    width: 18px;
+    flex: 0 0 18px;
+    opacity: .85;
+    margin-top: 1px;
+  }
+
+  .cvEduItem{
+    margin-bottom: 10px;
+  }
+  .cvEduItem strong{
+    display:block;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .cvEduItem span{
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cvLangList{
+    margin: 0;
+    padding-left: 16px;
+    color: rgba(31,41,55,.9);
+    font-size: 13px;
+  }
+  .cvLangList li{
+    margin: 6px 0;
+  }
+
+  .cvNameBlock{
+    margin-bottom: 16px;
+  }
+  .cvNameTop{
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 40px;
+    line-height: 1.0;
+    margin: 0;
+    letter-spacing: .5px;
+  }
+  .cvNameScript{
+    font-family: "Great Vibes", cursive;
+    color: var(--accent);
+    font-size: 44px;
+    line-height: 1.0;
+    margin-top: -6px;
+  }
+  .cvJobTitle{
+    font-family: Inter, Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: 12px;
+    color: rgba(31,41,55,.65);
+    margin-top: 6px;
+  }
+
+  .cvSection{
+    margin-top: 18px;
+  }
+  .cvSectionTitle{
+    font-family: Inter, Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-weight: 800;
+    font-size: 12px;
+    color: rgba(31,41,55,.8);
+    margin-bottom: 10px;
+  }
+  .cvSectionHr{
+    height: 1px;
+    background: var(--line);
+    margin: 10px 0 14px;
+  }
+
+  /* Experience blocks */
+  .cvExpItem{
+    margin-bottom: 14px;
+  }
+  .cvExpHead{
+    display:flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .cvExpRole{
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .cvExpMeta{
+    font-family: Inter, Arial, sans-serif;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .cvBullets{
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: rgba(31,41,55,.88);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .cvPills{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cvPill{
+    border: 1px solid rgba(0,0,0,.10);
+    background: rgba(191,174,154,.12);
+    color: rgba(31,41,55,.92);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: Inter, Arial, sans-serif;
+  }
+
+  .cvMiniLinks a{
+    color: rgba(31,41,55,.9);
+    text-decoration: none;
+  }
+  .cvMiniLinks a:hover{ text-decoration: underline; }
+
+  @media print{ 
+    .cvA4{ box-shadow: none !important; border-radius: 0 !important; } .cvPhotoWrap{ border: 0 !important; } }
