@@ -343,37 +343,47 @@
           {% for f in edu_fs %}
             <div class="form-row edu-row glass-soft p-3 lift transition">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+
                 <div class="md:col-span-5 relative field">
-                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
-                                             focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
-                         name="{{ f.school_name.html_name }}" value="{{ f.school_name.value|default_if_none:'' }}" placeholder=" " />
+                  <input type="text"
+                         class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                         name="{{ f.school_name.html_name }}"
+                         value="{{ f.school_name.value|default_if_none:'' }}"
+                         placeholder=" " />
                   <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">School</label>
                   {{ f.id }}
                   <div class="hidden">{{ f.DELETE }}</div>
                 </div>
 
                 <div class="md:col-span-3 relative field">
-                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
-                                             focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
-                         name="{{ f.degree.html_name }}" value="{{ f.degree.value|default_if_none:'' }}" placeholder=" " />
+                  <input type="text"
+                         class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                         name="{{ f.degree.html_name }}"
+                         value="{{ f.degree.value|default_if_none:'' }}"
+                         placeholder=" " />
                   <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Degree</label>
                 </div>
 
-                <div class="md:col-span-3 flex gap-3 items-center">
-                  <div class="relative field flex-1">
-                    <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
-                                               focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
-                           name="{{ f.year.html_name }}" value="{% if f.start_year.value or f.end_year.value %}{{ f.start_year.value }}-{{ f.end_year.value }}{% endif %}" placeholder="2022-2026" />
-                    <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Years</label>
-                  </div>
+                <div class="md:col-span-3 relative field">
+                  <input type="text"
+                         class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                                placeholder:text-white/35
+                                focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                         name="{{ f.year.html_name }}"
+                         value="{{ f.year.value|default_if_none:'' }}"
+                         placeholder="2022-2026" />
+                  <label class="absolute left-4 top-2 text-white/55 text-xs pointer-events-none">Years</label>
+                </div>
 
+                <div class="md:col-span-1 flex justify-end">
                   <button type="button"
-                          class="remove-row absolute right-2 top-1/2 -translate-y-1/2
-                                 rounded-2xl bg-red-500/15 text-red-200 px-4 py-3
-                                 hover:bg-red-500/25 transition">
+                          class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
                     <i class="bi bi-x-lg"></i>
                   </button>
                 </div>
+
               </div>
             </div>
           {% endfor %}
@@ -382,10 +392,13 @@
         <template id="edu-empty-form">
           <div class="form-row edu-row glass-soft p-3 lift transition">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+
               <div class="md:col-span-5 relative field">
-                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
-                                           focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
-                       name="edu-__prefix__-school_name" placeholder=" " />
+                <input type="text"
+                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                              focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                       name="edu-__prefix__-school_name"
+                       placeholder=" " />
                 <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">School</label>
                 <input type="hidden" name="edu-__prefix__-id" id="id_edu-__prefix__-id">
                 <div class="hidden">
@@ -394,24 +407,31 @@
               </div>
 
               <div class="md:col-span-3 relative field">
-                <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
-                                           focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
-                       name="edu-__prefix__-degree" placeholder=" " />
+                <input type="text"
+                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                              focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                       name="edu-__prefix__-degree"
+                       placeholder=" " />
                 <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Degree</label>
               </div>
 
-              <div class="md:col-span-3 flex gap-3 items-center">
-                <div class="relative field flex-1">
-                  <input type="text" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
-                                             focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
-                         name="edu-__prefix__-year" placeholder=" " />
-                  <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Years</label>
-                </div>
+              <div class="md:col-span-3 relative field">
+                <input type="text"
+                       class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                              placeholder:text-white/35
+                              focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/25 transition"
+                       name="edu-__prefix__-year"
+                       placeholder="2022-2026" />
+                <label class="absolute left-4 top-2 text-white/55 text-xs pointer-events-none">Years</label>
+              </div>
 
-                <button type="button" class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
+              <div class="md:col-span-1 flex justify-end">
+                <button type="button"
+                        class="remove-row rounded-2xl bg-red-500/15 text-red-200 px-4 py-3 hover:bg-red-500/25 transition">
                   <i class="bi bi-x-lg"></i>
                 </button>
               </div>
+
             </div>
           </div>
         </template>
@@ -520,14 +540,14 @@
               </div>
 
               <div class="md:col-span-2 relative field">
-                <input type="date" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                <input type="month" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
                                            focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
                        name="exp-__prefix__-start_date" placeholder=" " />
                 <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">Start</label>
               </div>
 
               <div class="md:col-span-2 relative field">
-                <input type="date" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
+                <input type="month" class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
                                            focus:border-pink-400/60 focus:ring-2 focus:ring-pink-500/25 transition"
                        name="exp-__prefix__-end_date" placeholder=" " />
                 <label class="absolute left-4 top-4 text-white/55 text-sm pointer-events-none">End</label>
@@ -633,18 +653,18 @@
 
             <div class="relative field flex-1">
               <select
-                name="{{ f.level.html_name }}"
+                name="lang-__prefix__-level"
                 class="w-full rounded-2xl bg-white/5 border border-white/10 px-4 pt-6 pb-3 text-white outline-none
                        focus:border-sky-400/60 focus:ring-2 focus:ring-sky-500/25 transition appearance-none"
                 required
               >
-                <option value="A1" {% if f.level.value == "A1" %}selected{% endif %}>A1</option>
-                <option value="A2" {% if f.level.value == "A2" %}selected{% endif %}>A2</option>
-                <option value="B1" {% if f.level.value == "B1" %}selected{% endif %}>B1</option>
-                <option value="B2" {% if f.level.value == "B2" %}selected{% endif %}>B2</option>
-                <option value="C1" {% if f.level.value == "C1" %}selected{% endif %}>C1</option>
-                <option value="C2" {% if f.level.value == "C2" %}selected{% endif %}>C2</option>
-                <option value="Native" {% if f.level.value == "Native" %}selected{% endif %}>Native</option>
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+                <option value="C2">C2</option>
+                <option value="Native">Native</option>
               </select>
             
               <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/60">

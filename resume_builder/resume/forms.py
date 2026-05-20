@@ -46,11 +46,23 @@ class SkillForm(forms.ModelForm):
 
 
 class EducationForm(forms.ModelForm):
-    year = forms.CharField(required=False)
+    year = forms.CharField(
+        required=False,
+        widget=forms.TextInput(attrs={
+            "placeholder": "2022-2026",
+        })
+    )
 
     class Meta:
         model = Education
-        fields = ['school_name', 'degree', 'start_year', 'end_year']  
+        fields = ["school_name", "degree", "start_year", "end_year"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance and self.instance.pk:
+            if self.instance.start_year and self.instance.end_year:
+                self.fields["year"].initial = f"{self.instance.start_year}-{self.instance.end_year}"
 
     def clean(self):
         cleaned = super().clean()
@@ -64,12 +76,12 @@ class EducationForm(forms.ModelForm):
                 return cleaned
 
             start, end = year.split("-")
-
             start = int(start)
             end = int(end)
 
             if start > end:
                 self.add_error("year", "Start year must be before end year")
+                return cleaned
 
             cleaned["start_year"] = start
             cleaned["end_year"] = end
